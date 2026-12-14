@@ -7,14 +7,14 @@ services:
       APP_PORT: 8797
 
   app:
-    image: ghcr.io/boryslavdeputat/isponsorblocktv-web:2.11.0
+    image: ghcr.io/boryslavdeputat/isponsorblocktv-web:2.11.0@sha256:b8cdcf1d2297420cb36566f98bf2a88e1b416b2cdf6364d0325db5e0f2c32ac4
     restart: on-failure
     network_mode: host
     volumes:
       - ${APP_DATA_DIR}/data:/app/data
 
   web:
-    image: ghcr.io/boryslavdeputat/isponsorblocktv-web:2.11.0
+    image: ghcr.io/boryslavdeputat/isponsorblocktv-web:2.11.0@sha256:b8cdcf1d2297420cb36566f98bf2a88e1b416b2cdf6364d0325db5e0f2c32ac4
     restart: on-failure
     entrypoint: ["ttyd", "-W", "-p", "8797", "-t", "titleFixed=iSponsorBlockTV setup", "-t", "fontSize=16", "sh", "/opt/ispbtv/setup.sh"]
     volumes:

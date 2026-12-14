@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bdeputat-isponsorblocktv
 category: media
 name: iSponsorBlockTV
-version: "2.0"
+version: "2.11.0"
 tagline: Mute and skip YouTube ads and sponsors on Apple TV and other TVs
 icon: https://raw.githubusercontent.com/boryslavdeputat/isponsorblocktv-web/main/assets/icon.svg
 description: >-
