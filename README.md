@@ -1,86 +1,39 @@
-# iSponsorBlockTV
+# iSponsorBlockTV Web
 
-[![ghcr.io Pulls](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fipitio.github.io%2Fbackage%2Fdmunozv04%2FiSponsorBlockTV%2Fisponsorblocktv.json&query=downloads&logo=github&label=ghcr.io%20pulls&style=flat)](https://ghcr.io/dmunozv04/isponsorblocktv)
-[![Docker Pulls](https://img.shields.io/docker/pulls/dmunozv04/isponsorblocktv?logo=docker&style=flat)](https://hub.docker.com/r/dmunozv04/isponsorblocktv/)
-[![GitHub Release](https://img.shields.io/github/v/release/dmunozv04/isponsorblocktv?logo=GitHub&style=flat)](https://github.com/dmunozv04/iSponsorBlockTV/releases/latest)
-[![GitHub Repo stars](https://img.shields.io/github/stars/dmunozv04/isponsorblocktv?style=flat)](https://github.com/dmunozv04/isponsorblocktv)
+**Fork of [iSponsorBlockTV](https://github.com/dmunozv04/iSponsorBlockTV) with a web setup page: mute and skip YouTube ads and sponsor segments on Apple TV and other TVs.**
 
-iSponsorBlockTV is a self-hosted application that connects to your YouTube for TV
-app (see compatibility below) and automatically skips segments (like Sponsors
-or intros) in YouTube videos using the [SponsorBlock](https://sponsor.ajay.app/)
-API. It can also auto mute and press the "Skip Ad" button the moment it becomes
-available on YouTube ads.
+[Українською](README.uk.md) · [Original README](README.upstream.md)
 
-## Installation
+It connects to the YouTube app on the TV like a phone remote. No DNS changes, so the YouTube app keeps working.
 
-Check the [wiki](https://github.com/dmunozv04/iSponsorBlockTV/wiki/Installation)
+- Mutes ads and presses **Skip Ad** as soon as it appears
+- Skips sponsors, self promotion and subscribe reminders (SponsorBlock)
+- **Web setup page** on port 8797: add a TV in the browser, no terminal needed
+- The service restarts itself after you save new settings
 
-## Compatibility
+## Install
 
-Legend: ✅ = Working, ❌ = Not working, ❔ = Not tested
+**Home server app store:** add `https://github.com/boryslavdeputat/isponsorblocktv-web` as a community app store and install **iSponsorBlockTV**.
 
-Open an issue/pull request if you have tested a device that isn't listed here.
+**Docker:**
 
-| Device             | Status |
-|:-------------------|:------:|
-| Apple TV           |   ✅*   |
-| Samsung TV (Tizen) |   ✅    |
-| LG TV (WebOS)      |   ✅    |
-| Android TV         |   ✅    |
-| Chromecast         |   ✅    |
-| Google TV          |   ✅    |
-| Roku               |   ✅    |
-| Fire TV            |   ✅    |
-| CCwGTV             |   ✅    |
-| Nintendo Switch    |   ✅    |
-| Xbox One/Series    |   ✅    |
-| Playstation 4/5    |   ✅    |
+```bash
+git clone https://github.com/boryslavdeputat/isponsorblocktv-web
+cd isponsorblocktv-web/web
+docker compose up -d
+```
 
-*Ad muting won't work when using AirPlay to send the audio to another speaker.
+Then open `http://<server-ip>:8797`.
 
-** Shorts aren't fully supported due to limitations on YouTube's side.
-A single short can be seen by either selecting the "Disconnect" option in the
- warning shown
-or by long pressing the thumbnail to open the menu and clicking play from there
+## Add a TV
 
-## Usage
+1. On the TV: YouTube > Settings > **Link with TV code**
+2. Open the setup page > **Add device** > enter the code
+3. Press **Save** at the bottom (without it nothing is stored)
 
-Run iSponsorBlockTV on a computer that has network access. It doesn't need to
-be on the same network as the device, only access to youtube.com is required.
+## Notes
 
-Auto discovery will require the computer to be on the same network as the device
-during setup.
-The device can also be manually added to iSponsorBlockTV with a YouTube TV code.
-This code can be found in the settings page of your YouTube TV application.
-
-## Libraries used
-
-- [pyytlounge](https://github.com/FabioGNR/pyytlounge) Used to interact with the
-  device
-- asyncio and [aiohttp](https://github.com/aio-libs/aiohttp)
-- [async-cache](https://github.com/iamsinghrajat/async-cache)
-- [Textual](https://github.com/textualize/textual/) Used for the amazing new
-  graphical configurator
-- [ssdp](https://github.com/codingjoe/ssdp) Used for auto discovery
-
-## Projects using this project
-
-- [Home Assistant Addon](https://github.com/bertybuttface/addons/tree/main/isponsorblocktv)
-
-## Contributing
-
-1. Fork it (<https://github.com/dmunozv04/iSponsorBlockTV/fork>)
-2. Create your feature branch (`git checkout -b my-new-feature`)
-3. Commit your changes (`git commit -am 'Add some feature'`)
-4. Push to the branch (`git push origin my-new-feature`)
-5. Create a new Pull Request
-
-## Contributors
-
-[![Contributors](https://contrib.rocks/image?repo=dmunozv04/iSponsorBlockTV)](https://github.com/dmunozv04/iSponsorBlockTV/graphs/contributors)
-
-Made with [contrib.rocks](https://contrib.rocks).
-
-## License
-
-[![GNU GPLv3](https://www.gnu.org/graphics/gplv3-127x51.png)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+- Pair each TV with **one** server only. Several servers on the same TV fight over mute and skip.
+- With plain Docker the setup page has no password: keep it inside your home network.
+- x86_64 only: bundled static [ttyd 1.7.7](https://github.com/tsl0922/ttyd) (MIT), see `bdeputat-isponsorblocktv/bin/ttyd.SOURCE`.
+- iSponsorBlockTV is GPL-3.0 by dmunozv04. This fork adds the setup page and packaging.

@@ -1,0 +1,24 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bdeputat-isponsorblocktv_web_1
+      APP_PORT: 8797
+
+  app:
+    image: ghcr.io/dmunozv04/isponsorblocktv:latest
+    restart: on-failure
+    entrypoint: ["sh", "/opt/ispbtv/run.sh"]
+    network_mode: host
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+      - ${APP_DATA_DIR}/bin:/opt/ispbtv:ro
+
+  web:
+    image: ghcr.io/dmunozv04/isponsorblocktv:latest
+    restart: on-failure
+    entrypoint: ["/opt/ispbtv/ttyd", "-W", "-p", "8797", "-t", "titleFixed=iSponsorBlockTV setup", "-t", "fontSize=16", "sh", "/opt/ispbtv/setup.sh"]
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+      - ${APP_DATA_DIR}/bin:/opt/ispbtv:ro

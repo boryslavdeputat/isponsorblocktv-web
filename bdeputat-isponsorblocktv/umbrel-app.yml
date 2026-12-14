@@ -1,0 +1,37 @@
+manifestVersion: 1
+id: bdeputat-isponsorblocktv
+category: media
+name: iSponsorBlockTV
+version: "2.0"
+tagline: Mute and skip YouTube ads and sponsors on Apple TV and other TVs
+icon: https://cdn.jsdelivr.net/gh/mariosemes/CasaOS-TMCstore@main/Apps/isponsorblocktv/icon.png
+description: >-
+  iSponsorBlockTV connects to the YouTube app on your TVs (Apple TV, Android TV, Chromecast,
+  smart TVs, game consoles) the same way a phone remote does.
+
+
+  - Mutes ads and presses "Skip Ad" as soon as it appears
+
+  - Skips sponsor segments, self promotion and subscribe reminders (SponsorBlock)
+
+  - Works without changing DNS, so the YouTube app keeps working
+
+
+  Open the app to add a TV: in YouTube on the TV go to Settings > Link with TV code, type the
+  code into the setup page and press Save. The service restarts by itself with the new TV.
+
+
+  Fork of dmunozv04/iSponsorBlockTV with a web setup page (ttyd).
+releaseNotes: ""
+developer: dmunozv04
+website: https://github.com/dmunozv04/iSponsorBlockTV
+dependencies: []
+repo: https://github.com/boryslavdeputat/isponsorblocktv-web
+support: https://github.com/boryslavdeputat/isponsorblocktv-web/issues
+port: 8797
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: boryslavdeputat
+submission: https://github.com/boryslavdeputat/isponsorblocktv-web
