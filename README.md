@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="128" height="128" alt="iSponsorBlockTV Web icon">
+
 # iSponsorBlockTV Web
 
 **Fork of [iSponsorBlockTV](https://github.com/dmunozv04/iSponsorBlockTV) with a web setup page: mute and skip YouTube ads and sponsor segments on Apple TV and other TVs.**

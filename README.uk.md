@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="128" height="128" alt="iSponsorBlockTV Web icon">
+
 # iSponsorBlockTV Web
 
 **Fork [iSponsorBlockTV](https://github.com/dmunozv04/iSponsorBlockTV) із вебсторінкою налаштування: вимикає звук і пропускає рекламу та спонсорські вставки в YouTube на Apple TV та інших телевізорах.**
