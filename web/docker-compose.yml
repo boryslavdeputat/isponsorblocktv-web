@@ -1,21 +1,17 @@
-# git clone the repo, then `docker compose up -d` in this folder.
-# Web setup page: http://<server-ip>:8797
+# git clone the repo, then `docker compose up -d` in this folder. Setup page: http://<server-ip>:8797
 services:
   app:
     container_name: isponsorblocktv
-    image: ghcr.io/dmunozv04/isponsorblocktv:latest
-    entrypoint: ["sh", "/opt/ispbtv/run.sh"]
+    image: ghcr.io/boryslavdeputat/isponsorblocktv-web:2.11.0
     network_mode: host
     restart: unless-stopped
     volumes:
       - ./data:/app/data
-      - ../bdeputat-isponsorblocktv/bin:/opt/ispbtv:ro
   web:
     container_name: isponsorblocktv-web
-    image: ghcr.io/dmunozv04/isponsorblocktv:latest
-    entrypoint: ["/opt/ispbtv/ttyd", "-W", "-p", "8797", "-t", "titleFixed=iSponsorBlockTV setup", "-t", "fontSize=16", "sh", "/opt/ispbtv/setup.sh"]
+    image: ghcr.io/boryslavdeputat/isponsorblocktv-web:2.11.0
+    entrypoint: ["ttyd", "-W", "-p", "8797", "-t", "titleFixed=iSponsorBlockTV setup", "-t", "fontSize=16", "sh", "/opt/ispbtv/setup.sh"]
     network_mode: host
     restart: unless-stopped
     volumes:
       - ./data:/app/data
-      - ../bdeputat-isponsorblocktv/bin:/opt/ispbtv:ro

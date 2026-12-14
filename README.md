@@ -35,5 +35,5 @@ Then open `http://<server-ip>:8797`.
 
 - Pair each TV with **one** server only. Several servers on the same TV fight over mute and skip.
 - With plain Docker the setup page has no password: keep it inside your home network.
-- x86_64 only: bundled static [ttyd 1.7.7](https://github.com/tsl0922/ttyd) (MIT), see `bdeputat-isponsorblocktv/bin/ttyd.SOURCE`.
+- Image `ghcr.io/boryslavdeputat/isponsorblocktv-web` (amd64 + arm64) = upstream image + [ttyd](https://github.com/tsl0922/ttyd) + `web/` scripts.
 - iSponsorBlockTV is GPL-3.0 by dmunozv04. This fork adds the setup page and packaging.

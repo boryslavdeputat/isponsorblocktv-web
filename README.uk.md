@@ -35,5 +35,5 @@ docker compose up -d
 
 - Кожен телевізор підключайте лише до **одного** сервера. Кілька серверів на одному телевізорі заважають один одному.
 - У звичайному Docker сторінка налаштування без пароля: використовуйте її лише в домашній мережі.
-- Лише x86_64: вбудований статичний [ttyd 1.7.7](https://github.com/tsl0922/ttyd) (MIT), див. `bdeputat-isponsorblocktv/bin/ttyd.SOURCE`.
+- Образ `ghcr.io/boryslavdeputat/isponsorblocktv-web` (amd64 + arm64) = оригінальний образ + [ttyd](https://github.com/tsl0922/ttyd) + скрипти з `web/`.
 - iSponsorBlockTV має ліцензію GPL-3.0, автор dmunozv04. Цей fork додає сторінку налаштування і пакування.
