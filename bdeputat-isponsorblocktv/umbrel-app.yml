@@ -4,7 +4,7 @@ category: media
 name: iSponsorBlockTV
 version: "2.11.0"
 tagline: Mute and skip YouTube ads and sponsors on Apple TV and other TVs
-icon: https://raw.githubusercontent.com/boryslavdeputat/isponsorblocktv-web/main/assets/icon.svg
+icon: https://raw.githubusercontent.com/boryslavdeputat/isponsorblocktv-web/3f557cf599444b8d4178d4b1d4945be0a09669d7/assets/icon.svg
 description: >-
   iSponsorBlockTV connects to the YouTube app on your TVs (Apple TV, Android TV, Chromecast,
   smart TVs, game consoles) the same way a phone remote does.
