@@ -1,32 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
-    <clipPath id="r"><rect width="256" height="256" rx="56"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2a44"/>
+      <stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
   </defs>
-  <g clip-path="url(#r)">
-    <!-- Ukraine: blue sky, golden wheat field -->
-    <rect width="256" height="256" fill="#0057B7"/>
-    <rect y="176" width="256" height="80" fill="#FFD700"/>
-    <!-- Austin: Texas Capitol dome with the lone star -->
-    <g fill="#0B2545">
-      <path d="M128 52 l3.1 9.5 h10 l-8.1 5.9 3.1 9.5 -8.1-5.9 -8.1 5.9 3.1-9.5 -8.1-5.9 h10z"/>
-      <rect x="124" y="78" width="8" height="14"/>
-      <path d="M100 128 Q100 92 128 90 Q156 92 156 128z"/>
-      <rect x="94" y="128" width="68" height="10"/>
-      <rect x="98" y="138" width="60" height="22"/>
-      <rect x="40" y="152" width="176" height="24"/>
-      <rect x="28" y="172" width="200" height="8"/>
-    </g>
-    <g fill="#0057B7">
-      <rect x="106" y="142" width="6" height="14"/><rect x="118" y="142" width="6" height="14"/>
-      <rect x="132" y="142" width="6" height="14"/><rect x="144" y="142" width="6" height="14"/>
-      <rect x="52" y="158" width="8" height="12"/><rect x="70" y="158" width="8" height="12"/>
-      <rect x="178" y="158" width="8" height="12"/><rect x="196" y="158" width="8" height="12"/>
-    </g>
-    <!-- BD initials -->
-    <text x="34" y="236" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-weight="800" font-size="46" fill="#0057B7">BD</text>
-    <!-- skip badge -->
-    <circle cx="200" cy="214" r="30" fill="#0B2545"/>
-    <path d="M184 200 l14 14 -14 14z M198 200 l14 14 -14 14z" fill="#FFFFFF"/>
-    <rect x="212" y="200" width="5" height="28" rx="1.5" fill="#FFFFFF"/>
-  </g>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <rect x="40" y="58" width="176" height="114" rx="16" fill="none" stroke="#e8edf7" stroke-width="10"/>
+  <path d="M100 196h56" stroke="#e8edf7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M128 172v24" stroke="#e8edf7" stroke-width="10"/>
+  <path d="M92 90l36 25-36 25z" fill="#ff4d5a"/>
+  <path d="M128 90l36 25-36 25z" fill="#ff4d5a"/>
+  <rect x="166" y="90" width="10" height="50" rx="3" fill="#ff4d5a"/>
 </svg>
